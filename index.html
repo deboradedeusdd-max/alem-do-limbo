@@ -207,6 +207,23 @@
     section{padding:84px 0}
   }
 </style>
+<!-- Meta Pixel: Além do Limbo (2340621896758141). O mesmo número está na Mentoria da Kiwify. -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2340621896758141');
+fbq('track', 'PageView');
+fbq('track', 'ViewContent', {content_name: 'Mentoria Além do Limbo', value: 2997, currency: 'BRL'});
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2340621896758141&ev=PageView&noscript=1"/></noscript>
+<!-- Fim do Meta Pixel -->
 </head>
 <body>
 
@@ -514,7 +531,10 @@
   var link = "https://wa.me/" + numero + "?text=" + encodeURIComponent(msg);
   document.querySelectorAll(".js-zap").forEach(function(a){ a.href = link; a.target = "_blank"; a.rel = "noopener"; });
   var checkout = "https://pay.kiwify.com.br/sJUjmap";
-  document.querySelectorAll(".js-compra").forEach(function(a){ a.href = checkout; });
+  document.querySelectorAll(".js-compra").forEach(function(a){
+    a.href = checkout;
+    a.addEventListener("click", function(){ if(window.fbq){ fbq('track', 'InitiateCheckout', {content_name: 'Mentoria Além do Limbo', value: 2997, currency: 'BRL'}); } });
+  });
   var barra = document.getElementById("barra");
   var hero = document.querySelector(".hero");
   function checa(){ barra.classList.toggle("on", hero.getBoundingClientRect().bottom < 0); }
